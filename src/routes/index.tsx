@@ -85,6 +85,14 @@ const projects = [
     role: "Team Lead — team of 4",
     description: "3D asset marketplace supporting upload, download and model conversion.",
   },
+  {
+    name: "SlideCast",
+    domain: "Browser Tool",
+    role: "Personal project",
+    description:
+      "Browser-only video + slide composer: combine presenter videos and slides into one MP4 locally, with no uploads.",
+    href: "/product/slideCast/index.html",
+  },
 ];
 
 function BrandMark() {
@@ -439,22 +447,44 @@ function Workspace() {
                 Selected projects
               </h3>
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-                {projects.map((project) => (
-                  <div key={project.name} className="rounded-xl bg-panel p-6 ring-1 ring-hairline">
-                    <div className="mb-2 flex items-center justify-between gap-3">
-                      <span className="font-mono text-[10px] uppercase text-muted-foreground">
-                        {project.domain}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase text-muted-foreground">
-                        {project.role}
-                      </span>
+                {projects.map((project) => {
+                  const card = (
+                    <>
+                      <div className="mb-2 flex items-center justify-between gap-3">
+                        <span className="font-mono text-[10px] uppercase text-muted-foreground">
+                          {project.domain}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase text-muted-foreground">
+                          {project.role}
+                        </span>
+                      </div>
+                      <h4 className="mb-2 text-base font-medium">
+                        {project.name}
+                        {"href" in project && (
+                          <span className="ml-2 font-mono text-[10px] font-normal uppercase tracking-wide text-muted-foreground">
+                            Open &rarr;
+                          </span>
+                        )}
+                      </h4>
+                      <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
+                        {project.description}
+                      </p>
+                    </>
+                  );
+                  return "href" in project ? (
+                    <a
+                      key={project.name}
+                      href={project.href}
+                      className="block rounded-xl bg-panel p-6 ring-1 ring-hairline transition-colors hover:bg-subtle"
+                    >
+                      {card}
+                    </a>
+                  ) : (
+                    <div key={project.name} className="rounded-xl bg-panel p-6 ring-1 ring-hairline">
+                      {card}
                     </div>
-                    <h4 className="mb-2 text-base font-medium">{project.name}</h4>
-                    <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-                      {project.description}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
 
