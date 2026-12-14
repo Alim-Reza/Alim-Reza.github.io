@@ -8,3 +8,4 @@ dist
 .DS_Store
 .slidecast-src
 public/product/slideCast
+.slidecast-src.tar.gz
