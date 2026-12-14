@@ -16,7 +16,10 @@ const base = "/product/slideCast/";
 if (!process.env.SLIDECAST_SRC) {
   rmSync(srcDir, { recursive: true, force: true });
   console.log("Fetching slidecast…");
-  const run = (args, cwd) => execFileSync("git", args, { cwd, stdio: ["ignore", "inherit", "inherit"] });
+  // Clear the auth header actions/checkout injects: it is scoped to this repo
+  // and would make the public slidecast fetch fail.
+  const run = (args, cwd) =>
+    execFileSync("git", ["-c", "http.https://github.com/.extraheader=", ...args], { cwd, stdio: ["ignore", "inherit", "inherit"] });
   const tryFetch = (url) => {
     rmSync(srcDir, { recursive: true, force: true });
     mkdirSync(srcDir, { recursive: true });
